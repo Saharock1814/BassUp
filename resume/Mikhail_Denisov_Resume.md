@@ -1,8 +1,8 @@
 # Mikhail Denisov
 **Lead QA Engineer | QA Automation (Python, TypeScript, Playwright)**
 
-Serbia · Open to remote and relocation · +381 62 937 9276 · verden.rinkihika@gmail.com  
-Telegram: @Secerock_m · [LinkedIn](https://www.linkedin.com/in/mikhail-denisov-/)
+Serbia · Open to remote and relocation · +381 62 937 9276  
+verden.rinkihika@gmail.com · Telegram: @Secerock_m · [LinkedIn](https://www.linkedin.com/in/mikhail-denisov-/)
 
 ## Summary
 

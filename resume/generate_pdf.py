@@ -86,18 +86,30 @@ def main() -> None:
         new_x="LMARGIN",
         new_y="NEXT",
     )
+    linkedin_url = "https://www.linkedin.com/in/mikhail-denisov-/"
     pdf.set_font("Sans", "", 9)
     pdf.set_text_color(70, 70, 70)
-    linkedin_url = "https://www.linkedin.com/in/mikhail-denisov-/"
-    pdf.write(
+    pdf.cell(
+        0,
         4.5,
-        "Serbia · Open to remote and relocation · +381 62 937 9276 · "
-        "verden.rinkihika@gmail.com · Telegram: @Secerock_m · ",
+        "Serbia · Open to remote and relocation · +381 62 937 9276",
+        new_x="LMARGIN",
+        new_y="NEXT",
     )
+    pdf.cell(0, 4.5, "verden.rinkihika@gmail.com · Telegram: @Secerock_m · ")
+    # Keep LinkedIn on one line with a single clickable annotation.
+    link_label = "LinkedIn"
+    link_w = pdf.get_string_width(link_label) + 1
+    x = pdf.get_x()
+    y = pdf.get_y()
     pdf.set_text_color(20, 90, 160)
-    pdf.write(4.5, "LinkedIn", link=linkedin_url)
+    pdf.set_font("Sans", "U", 9)
+    pdf.cell(link_w, 4.5, link_label, link=linkedin_url)
+    # Explicit link rectangle — more reliable across PDF viewers.
+    pdf.link(x, y, link_w, 4.5, linkedin_url)
+    pdf.set_font("Sans", "", 9)
     pdf.set_text_color(70, 70, 70)
-    pdf.ln(5)
+    pdf.ln(6)
 
     section_title(pdf, "Summary")
     pdf.set_font("Sans", "", 10)
