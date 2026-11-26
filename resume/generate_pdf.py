@@ -96,16 +96,18 @@ def main() -> None:
         new_x="LMARGIN",
         new_y="NEXT",
     )
-    pdf.cell(0, 4.5, "verden.rinkihika@gmail.com · Telegram: @Secerock_m · ")
-    # Keep LinkedIn on one line with a single clickable annotation.
+    # Use exact text width (not 0) so LinkedIn stays inline after contacts,
+    # not pushed to the right margin.
+    contact_prefix = "verden.rinkihika@gmail.com · Telegram: @Secerock_m · "
+    pdf.cell(pdf.get_string_width(contact_prefix), 4.5, contact_prefix)
     link_label = "LinkedIn"
-    link_w = pdf.get_string_width(link_label) + 1
+    link_w = pdf.get_string_width(link_label) + 0.5
     x = pdf.get_x()
     y = pdf.get_y()
     pdf.set_text_color(20, 90, 160)
     pdf.set_font("Sans", "U", 9)
-    pdf.cell(link_w, 4.5, link_label, link=linkedin_url)
-    # Explicit link rectangle — more reliable across PDF viewers.
+    link_w = pdf.get_string_width(link_label) + 0.5
+    pdf.cell(link_w, 4.5, link_label)
     pdf.link(x, y, link_w, 4.5, linkedin_url)
     pdf.set_font("Sans", "", 9)
     pdf.set_text_color(70, 70, 70)
