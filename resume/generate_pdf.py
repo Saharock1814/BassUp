@@ -88,12 +88,16 @@ def main() -> None:
     )
     pdf.set_font("Sans", "", 9)
     pdf.set_text_color(70, 70, 70)
-    pdf.multi_cell(
-        0,
+    linkedin_url = "https://www.linkedin.com/in/mikhail-denisov-/"
+    pdf.write(
         4.5,
         "Serbia · Open to remote and relocation · +381 62 937 9276 · "
-        "verden.rinkihika@gmail.com · Telegram: @Secerock_m · LinkedIn",
+        "verden.rinkihika@gmail.com · Telegram: @Secerock_m · ",
     )
+    pdf.set_text_color(20, 90, 160)
+    pdf.write(4.5, "LinkedIn", link=linkedin_url)
+    pdf.set_text_color(70, 70, 70)
+    pdf.ln(5)
 
     section_title(pdf, "Summary")
     pdf.set_font("Sans", "", 10)
